@@ -3,51 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rahmat Ahmad Fauzi | HR & People Portfolio</title>
-    <!-- Menggunakan Google Fonts: Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <title>Rahmat Ahmad Fauzi | HR & People Innovator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-dark: #0a0a0a;
-            --bg-card: #141414;
+            --bg-color: #050505;
+            --bg-card: rgba(20, 20, 20, 0.7);
             --text-main: #ffffff;
             --text-muted: #a1a1aa;
-            --accent: #f0006d; /* Warna Pink/Magenta dari PDF */
+            --accent-pink: #ff007f;
+            --accent-orange: #ff5e62;
+            --gradient: linear-gradient(135deg, var(--accent-pink), var(--accent-orange));
+            --font-main: 'Plus Jakarta Sans', sans-serif;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            scroll-behavior: smooth;
         }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-dark);
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
             color: var(--text-main);
             line-height: 1.6;
-            overflow-x: hidden; /* Mencegah scroll horizontal */
+            overflow-x: hidden;
+        }
+
+        /* Efek Animasi Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         /* Container */
         .container {
-            max-width: 1100px;
+            max-width: 1150px;
             margin: 0 auto;
             padding: 0 24px;
         }
 
-        /* Typography */
+        /* Typography & Gradients */
         h1, h2, h3 { font-weight: 800; }
-        .accent-text { color: var(--accent); }
+        .text-gradient {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
         .muted { color: var(--text-muted); }
 
-        /* Navbar */
+        /* Navbar (Glassmorphism) */
         nav {
-            padding: 24px 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 0;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            z-index: 1000;
+        }
+        .nav-content {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid #222;
         }
         .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: 2px; }
         .nav-links a {
@@ -55,368 +82,423 @@
             text-decoration: none;
             margin-left: 24px;
             font-size: 0.9rem;
+            font-weight: 600;
             transition: color 0.3s;
         }
-        .nav-links a:hover { color: var(--accent); }
+        .nav-links a:hover { color: var(--accent-pink); }
 
         /* Hero Section */
         .hero {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            min-height: 85vh;
+            min-height: 100vh;
+            padding-top: 80px;
             gap: 40px;
         }
-        .hero-text { flex: 1; }
+        .hero-text { flex: 1.2; }
         .hero-text h1 {
-            font-size: 4.5rem;
+            font-size: 4rem;
             line-height: 1.1;
-            margin-bottom: 16px;
-            text-transform: uppercase;
+            margin-bottom: 20px;
         }
         .hero-subtitle {
             font-size: 1.2rem;
             font-weight: 600;
-            letter-spacing: 1px;
             margin-bottom: 24px;
-            color: var(--accent);
-            text-transform: uppercase;
+            letter-spacing: 1px;
         }
-        .hero-desc { font-size: 1.1rem; color: var(--text-muted); max-width: 500px; margin-bottom: 32px; }
+        .hero-desc { font-size: 1.1rem; color: var(--text-muted); max-width: 550px; margin-bottom: 40px; }
         
-        .contact-info { margin-top: 40px; font-size: 0.9rem; color: var(--text-muted); }
-        .contact-info a { color: var(--text-main); text-decoration: none; }
-        .contact-info a:hover { color: var(--accent); }
+        /* Tombol Utama */
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+        .btn-primary {
+            background: var(--gradient);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(255, 0, 127, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 0, 127, 0.5);
+        }
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            border: 2px solid var(--accent-pink);
+        }
+        .btn-outline:hover {
+            background: var(--accent-pink);
+            color: #fff;
+            transform: translateY(-3px);
+        }
 
-        /* --- PENYESUAIAN FOTO TRANSPARAN --- */
+        .contact-info { font-size: 0.9rem; color: var(--text-muted); }
+        .contact-info a { color: var(--text-main); text-decoration: none; transition: 0.3s; }
+        .contact-info a:hover { color: var(--accent-pink); }
+
+        /* Foto Profil */
         .hero-image {
-            flex: 1;
+            flex: 0.8;
             display: flex;
             justify-content: center;
-            align-items: flex-end; 
             position: relative;
         }
-
-        /* Efek pendaran/glow pink di belakang badan */
         .hero-image::before {
             content: '';
             position: absolute;
-            bottom: 10%;
-            width: 80%;
-            height: 80%;
-            background: var(--accent);
-            filter: blur(80px); /* Efek glow halus */
-            opacity: 0.3;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px; height: 300px;
+            background: var(--gradient);
+            filter: blur(100px);
+            opacity: 0.4;
             z-index: -1;
+            border-radius: 50%;
         }
-
         .hero-image img {
             width: 100%;
-            max-width: 450px; /* Ukuran foto */
+            max-width: 450px;
             height: auto;
             object-fit: contain;
-            /* drop-shadow agar bayangan mengikuti lekuk badan, bukan kotak */
             filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.8)); 
         }
-        /* ----------------------------------- */
 
         /* Section Generic */
-        section { padding: 80px 0; border-top: 1px solid #222; }
-        .section-title { font-size: 2rem; margin-bottom: 40px; }
+        section { padding: 100px 0; border-top: 1px solid rgba(255,255,255,0.05); }
+        .section-header { margin-bottom: 50px; text-align: center; }
+        .section-title { font-size: 2.2rem; margin-bottom: 12px; }
+        .section-subtitle { color: var(--text-muted); font-size: 1.1rem; }
 
-        /* Who Am I / Summary */
-        .summary-grid {
+        /* Grid System */
+        .grid-2 {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 40px;
+            gap: 30px;
         }
-        .summary-box { background: var(--bg-card); padding: 24px; border-radius: 8px; border-left: 4px solid var(--accent); }
-        .summary-box h4 { font-size: 0.9rem; color: var(--accent); text-transform: uppercase; margin-bottom: 8px; }
-        .summary-box p { font-size: 1.1rem; font-weight: 600; }
 
-        /* Expertise Grid */
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 24px;
-        }
-        .card {
+        /* Tech Projects Cards */
+        .project-card {
             background: var(--bg-card);
-            padding: 32px;
-            border-radius: 8px;
-            border: 1px solid #222;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 30px;
             transition: transform 0.3s, border-color 0.3s;
+            backdrop-filter: blur(10px);
         }
-        .card:hover { transform: translateY(-5px); border-color: var(--accent); }
-        .card-number { color: var(--accent); font-weight: 800; font-size: 1.2rem; margin-bottom: 12px; }
-        .card h3 { font-size: 1.2rem; margin-bottom: 12px; }
-        .card p { font-size: 0.9rem; color: var(--text-muted); }
-
-        /* Case Studies / Experience */
-        .case-study {
-            background: var(--bg-card);
-            padding: 40px;
-            border-radius: 8px;
-            margin-bottom: 24px;
-            border: 1px solid #222;
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-pink);
         }
-        .case-study h3 { font-size: 1.5rem; margin-bottom: 8px; color: var(--accent); }
-        .case-study .company { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 24px; }
-        .metrics-grid {
+        .project-card h3 { font-size: 1.4rem; margin-bottom: 10px; }
+        .project-card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 24px; }
+        
+        .project-images {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 20px;
-            margin-top: 24px;
-            padding-top: 24px;
-            border-top: 1px solid #333;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
         }
-        .metric h4 { font-size: 2rem; color: var(--text-main); line-height: 1; margin-bottom: 8px; }
-        .metric p { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; }
+        .project-images img {
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s;
+            object-fit: cover;
+            height: 180px;
+        }
+        .project-images img:hover { transform: scale(1.02); }
+        
+        /* Khusus untuk project yang hanya punya 1 gambar */
+        .single-image {
+            grid-template-columns: 1fr !important;
+        }
+        .single-image img {
+            height: auto;
+            max-height: 280px;
+            object-fit: contain;
+            background: #0a0a0a;
+        }
 
-        /* Timeline / Experience */
-        .timeline { border-left: 2px solid #333; padding-left: 24px; margin-left: 10px; }
-        .timeline-item { position: relative; margin-bottom: 32px; }
-        .timeline-item::before {
-            content: ''; position: absolute; left: -31px; top: 0;
-            width: 12px; height: 12px; background: var(--accent); border-radius: 50%;
+        .img-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-top: 6px;
+            display: block;
         }
-        .timeline-year { font-size: 0.9rem; color: var(--accent); font-weight: 800; }
-        .timeline-role { font-size: 1.2rem; font-weight: 600; }
-        .timeline-company { font-size: 0.9rem; color: var(--text-muted); }
+
+        /* Case Studies (PDF) */
+        .case-study {
+            background: rgba(20, 20, 20, 0.5);
+            border-left: 4px solid var(--accent-pink);
+            padding: 30px;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 24px;
+        }
+        .case-study h3 { font-size: 1.3rem; margin-bottom: 8px; }
+        .case-study .company { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px; }
+        .metrics-grid {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .metric h4 { font-size: 1.8rem; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; margin-bottom: 4px; }
+        .metric p { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+
+        /* CTA Section (WhatsApp & CV) */
+        .cta-section {
+            background: linear-gradient(to right, rgba(255,0,127,0.1), rgba(255,94,98,0.1));
+            border: 1px solid rgba(255,0,127,0.2);
+            border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
+            margin-top: 60px;
+        }
+        .cta-section h2 { font-size: 2.5rem; margin-bottom: 20px; }
+        .cta-section p { color: var(--text-muted); max-width: 600px; margin: 0 auto 40px; font-size: 1.1rem; }
 
         /* Footer */
         footer {
             text-align: center;
-            padding: 80px 0;
-            border-top: 1px solid #222;
+            padding: 60px 0;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            margin-top: 80px;
         }
-        footer h2 { font-size: 3rem; margin-bottom: 24px; text-transform: uppercase; }
-        footer p { color: var(--text-muted); margin-bottom: 32px; }
-        .btn {
-            display: inline-block;
-            background: var(--accent);
-            color: #fff;
-            text-decoration: none;
-            padding: 16px 32px;
-            border-radius: 4px;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: background 0.3s;
-        }
-        .btn:hover { background: #ff338a; }
+        footer p { color: var(--text-muted); font-size: 0.9rem; }
 
-        /* Responsive (Tampilan HP) */
-        @media (max-width: 768px) {
-            .hero { 
-                flex-direction: column; 
-                text-align: center; 
-                padding-top: 40px; 
-                padding-bottom: 40px;
-            }
+        /* Responsive (Mobile) */
+        @media (max-width: 900px) {
+            .hero { flex-direction: column-reverse; text-align: center; padding-top: 120px; min-height: auto; }
             .hero-text h1 { font-size: 3rem; }
-            .hero-image { 
-                justify-content: center; 
-                margin-top: 20px; 
-                width: 100%;
-            }
-            .hero-image img { max-width: 300px; } /* Foto dikecilkan di HP */
-            .summary-grid { grid-template-columns: 1fr; }
-            .nav-links { display: none; } 
-            footer h2 { font-size: 2rem; }
+            .hero-desc { margin: 0 auto 30px; }
+            .btn-group { justify-content: center; }
+            .hero-image img { max-width: 350px; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .project-images { grid-template-columns: 1fr; }
+            .project-images img { height: auto; max-height: 250px; }
+            .single-image img { max-height: 200px; }
+            .nav-links { display: none; }
+            .cta-section { padding: 40px 20px; }
+            .cta-section h2 { font-size: 1.8rem; }
+            .metrics-grid { gap: 20px; }
         }
     </style>
 </head>
 <body>
 
     <!-- NAVBAR -->
-    <nav class="container">
-        <div class="logo">RAF.</div>
-        <div class="nav-links">
-            <a href="#about">About</a>
-            <a href="#expertise">Expertise</a>
-            <a href="#work">Case Studies</a>
-            <a href="#contact">Contact</a>
+    <nav>
+        <div class="container nav-content">
+            <div class="logo">RAF<span class="text-gradient">.</span></div>
+            <div class="nav-links">
+                <a href="#tech">Tech & Automation</a>
+                <a href="#experience">HR Experience</a>
+                <a href="#contact">Contact</a>
+            </div>
         </div>
     </nav>
 
     <!-- HERO SECTION -->
     <div class="container">
         <div class="hero">
-            <div class="hero-text">
-                <h1>RAHMAT<br>AHMAD<br>FAUZI</h1>
-                <div class="hero-subtitle">HR & People Portfolio</div>
-                <p class="hero-desc">Talent Acquisition • Employer Branding • HRBP • People Operations</p>
-                <p class="hero-desc" style="font-size: 0.9rem; color: #fff;">"A practical portfolio to get to know me professionally"</p>
+            <div class="hero-text reveal">
+                <h1>HR Professional.<br><span class="text-gradient">Tech Enthusiast.</span></h1>
+                <div class="hero-subtitle">Rahmat Ahmad Fauzi</div>
+                <p class="hero-desc">Bridging people strategy with digital innovation. I build scalable HR systems, automate workflows, and lead talent acquisition with a business-first mindset.</p>
+                
+                <!-- TOMBOL CV & PDF -->
+                <div class="btn-group">
+                    <a href="https://drive.google.com/file/d/1PkbnRSdJ0PR16ezigLvi4kB401s9Q8cT/view?usp=sharing" target="_blank" class="btn btn-primary">📄 Download CV</a>
+                    <a href="https://drive.google.com/file/d/1yvlZSy5qzHczrN1b1tX1NBSulOQz_xQv/view?usp=sharing" target="_blank" class="btn btn-outline">📂 Full Portfolio (PDF)</a>
+                </div>
                 
                 <div class="contact-info">
-                    Yogyakarta, Indonesia<br>
-                    <a href="mailto:rahmat3ahmad3fauzi3@gmail.com">rahmat3ahmad3fauzi3@gmail.com</a><br>
-                    <a href="https://linkedin.com/in/rahmat-ahmad-fauzi-10b031237" target="_blank">linkedin.com/in/rahmat-ahmad-fauzi</a>
+                    Yogyakarta, Indonesia • <a href="mailto:rahmat3ahmad3fauzi3@gmail.com">rahmat3ahmad3fauzi3@gmail.com</a>
                 </div>
             </div>
-            <div class="hero-image">
-                <!-- Pastikan nama file fotomu adalah profile.png -->
+            <div class="hero-image reveal">
+                <!-- FOTO PROFIL -->
                 <img src="profile.png" alt="Rahmat Ahmad Fauzi">
             </div>
         </div>
     </div>
 
-    <!-- ABOUT SECTION -->
-    <section id="about" class="container">
-        <h2 class="section-title">WHO AM I?</h2>
-        <p style="font-size: 1.2rem; max-width: 800px; margin-bottom: 40px; color: var(--text-muted);">
-            HR generalist by scope, specialist by depth. I build HR systems that connect people needs with business execution — from sourcing and employer branding to performance, people operations, compliance, and cross-functional initiatives.
-        </p>
-        
-        <div class="summary-grid">
-            <div class="summary-box">
-                <h4>Current Role</h4>
-                <p>HR Team Lead<br><span class="muted" style="font-size: 0.9rem; font-weight: 400;">Educativa.id</span></p>
+    <!-- TECH PROJECTS SECTION -->
+    <section id="tech" class="container">
+        <div class="section-header reveal">
+            <h2 class="section-title">Tech & <span class="text-gradient">Automation</span> Projects</h2>
+            <p class="section-subtitle">Custom-built web apps to solve real HR and operational challenges.</p>
+        </div>
+
+        <div class="grid-2">
+            <!-- Project A: HRIS -->
+            <div class="project-card reveal">
+                <h3>HRIS for UMKM</h3>
+                <p>Web-based HR information system tailored for small businesses, featuring an easy-to-follow digital guidebook for non-technical users.</p>
+                <div class="project-images">
+                    <div>
+                        <img src="hris-app.jpg" alt="HRIS Dashboard">
+                        <span class="img-label">Web App Interface</span>
+                    </div>
+                    <div>
+                        <img src="hris-guide.jpg" alt="HRIS Guidebook">
+                        <span class="img-label">Guidebook Preview</span>
+                    </div>
+                </div>
             </div>
-            <div class="summary-box">
-                <h4>Core Strength</h4>
-                <p>Talent Acquisition<br><span class="muted" style="font-size: 0.9rem; font-weight: 400;">+ Employer Branding</span></p>
+
+            <!-- Project B: RecruitFlow -->
+            <div class="project-card reveal">
+                <h3>RecruitFlow</h3>
+                <p>End-to-end recruitment system. From manpower planning, vacancy creation, to interview scheduling—all centralized and documented seamlessly.</p>
+                <div class="project-images">
+                    <div>
+                        <img src="recruitflow-app.jpg" alt="RecruitFlow Dashboard">
+                        <span class="img-label">Web App Interface</span>
+                    </div>
+                    <div>
+                        <img src="recruitflow-guide.jpg" alt="RecruitFlow Guidebook">
+                        <span class="img-label">User Guide</span>
+                    </div>
+                </div>
             </div>
-            <div class="summary-box">
-                <h4>Business Lens</h4>
-                <p>HRBP<br><span class="muted" style="font-size: 0.9rem; font-weight: 400;">+ Organization Support</span></p>
+
+            <!-- Project C: HR Control Tower -->
+            <div class="project-card reveal">
+                <h3>HR Control Tower</h3>
+                <p>Employee Management & Workforce Intelligence System. A data-driven dashboard providing real-time insights into workforce metrics.</p>
+                <div class="project-images">
+                    <div>
+                        <img src="controltower-app.jpg" alt="Control Tower Dashboard">
+                        <span class="img-label">Web App Interface</span>
+                    </div>
+                    <div>
+                        <img src="controltower-guide.jpg" alt="Control Tower Guidebook">
+                        <span class="img-label">User Guide</span>
+                    </div>
+                </div>
             </div>
-            <div class="summary-box">
-                <h4>Foundation</h4>
-                <p>Bachelor of Laws<br><span class="muted" style="font-size: 0.9rem; font-weight: 400;">Universitas Gadjah Mada (UGM)</span></p>
+
+            <!-- Project D: Onboarding (Hanya 1 Gambar) -->
+            <div class="project-card reveal">
+                <h3>HR Onboarding & Document Automation</h3>
+                <p>Streamlined system to automate new-hire onboarding processes, reducing paperwork and accelerating document management.</p>
+                <!-- Menggunakan class single-image agar full width -->
+                <div class="project-images single-image">
+                    <div>
+                        <img src="onboarding-app.jpg" alt="Onboarding Dashboard">
+                        <span class="img-label">Web App Interface</span>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- EXPERTISE SECTION -->
-    <section id="expertise" class="container">
-        <h2 class="section-title">What I can own end-to-end</h2>
-        <div class="grid-3">
-            <div class="card">
-                <div class="card-number">01</div>
-                <h3>Talent Acquisition</h3>
-                <p>Workforce need → sourcing → screening → interview → offer → onboarding → pipeline.</p>
+    <!-- HR EXPERIENCE (DARI PDF) -->
+    <section id="experience" class="container">
+        <div class="section-header reveal">
+            <h2 class="section-title">HR <span class="text-gradient">Experience</span></h2>
+            <p class="section-subtitle">Proven track record in Talent Acquisition, Employer Branding, and People Ops.</p>
+        </div>
+
+        <div class="reveal">
+            <!-- Case 1 -->
+            <div class="case-study">
+                <h3>Talent Acquisition & Research Consultant Pipeline</h3>
+                <div class="company">Educativa.id</div>
+                <p class="muted" style="margin-bottom: 20px; font-size: 0.95rem;">Owned end-to-end recruitment flow, candidate screening, interview coordination, and talent-pipeline operations.</p>
+                <div class="metrics-grid">
+                    <div class="metric"><h4>320</h4><p>Total Hires</p></div>
+                    <div class="metric"><h4>75%</h4><p>Screen-to-Interview</p></div>
+                    <div class="metric"><h4>35 Days</h4><p>Avg. Time to Hire</p></div>
+                </div>
             </div>
-            <div class="card">
-                <div class="card-number">02</div>
-                <h3>Employer Branding</h3>
-                <p>Career content, social media, website/career site, vacancy campaigns, candidate messaging.</p>
+
+            <!-- Case 2 -->
+            <div class="case-study">
+                <h3>Employer Branding & Career Ecosystem</h3>
+                <div class="company">LinkedIn, EduCareer, Website</div>
+                <p class="muted" style="margin-bottom: 20px; font-size: 0.95rem;">Operated career channels, shaped employer-brand messaging, and coordinated campaigns with Creative/Marketing teams.</p>
+                <div class="metrics-grid">
+                    <div class="metric"><h4>+70%</h4><p>Follower Growth</p></div>
+                    <div class="metric"><h4>+820</h4><p>Avg. Net Followers/Mo</p></div>
+                </div>
             </div>
-            <div class="card">
-                <div class="card-number">03</div>
-                <h3>HR Business Partnering</h3>
-                <p>Role clarity, people decisions, manpower, performance, team issues, cross-functional projects.</p>
-            </div>
-            <div class="card">
-                <div class="card-number">04</div>
-                <h3>People Operations</h3>
-                <p>Attendance, payroll inputs, BPJS, contracts, employee data, SOPs, HR admin, compliance.</p>
-            </div>
-            <div class="card">
-                <div class="card-number">05</div>
-                <h3>Performance & Development</h3>
-                <p>KPI, performance review, onboarding, training, coaching, development initiatives.</p>
-            </div>
-            <div class="card">
-                <div class="card-number">06</div>
-                <h3>HR Systems & Analytics</h3>
-                <p>Dashboards, trackers, workflow design, data discipline, process improvement, automation.</p>
+
+            <!-- Case 3 -->
+            <div class="case-study">
+                <h3>HRBP & Cross-Functional Projects</h3>
+                <div class="company">Cross-Functional Teams</div>
+                <p class="muted" style="margin-bottom: 20px; font-size: 0.95rem;">Partnered with management on people implications, role design, manpower, and project operating needs.</p>
+                <div class="metrics-grid">
+                    <div class="metric"><h4>14</h4><p>Projects Supported</p></div>
+                    <div class="metric"><h4>10</h4><p>Teams Engaged</p></div>
+                    <div class="metric"><h4>85%</h4><p>Milestone Rate</p></div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- CASE STUDIES SECTION -->
-    <section id="work" class="container">
-        <h2 class="section-title">Case Studies</h2>
-        
-        <!-- Case 1 -->
-        <div class="case-study">
-            <h3>Talent Acquisition & Research Consultant Pipeline</h3>
-            <div class="company">Educativa.id — recruitment system for employees, interns, and freelance research consultants.</div>
-            <p class="muted" style="margin-bottom: 16px;"><strong>My Role:</strong> Own recruitment flow, candidate screening, interview coordination, hiring decisions, onboarding, and talent-pipeline operations.</p>
-            <div class="metrics-grid">
-                <div class="metric"><h4>320</h4><p>Total Hires</p></div>
-                <div class="metric"><h4>75%</h4><p>Screen-to-interview rate</p></div>
-                <div class="metric"><h4>35 days</h4><p>App-to-hire cycle</p></div>
+    <!-- CTA / CONTACT SECTION (WHATSAPP & CV) -->
+    <div class="container">
+        <div id="contact" class="cta-section reveal">
+            <h2>Let's Build <span class="text-gradient">Better People Systems.</span></h2>
+            <p>Tertarik berkolaborasi, menawarkan posisi, atau berdiskusi soal HR & teknologi? Jangan ragu untuk menghubungi saya.</p>
+            
+            <div class="btn-group" style="justify-content: center;">
+                <!-- WHATSAPP DENGAN TEMPLATE PESAN -->
+                <a href="https://wa.me/6289688391873?text=Halo%20Rahmat%2C%20saya%20menemukan%20landing%20page%20portofolio%20Anda%20dan%20tertarik%20untuk%20mendiskusikan%20peluang%20kolaborasi.%20Apakah%20Anda%20berkenan%20untuk%20berbincang%20lebih%20lanjut%3F" target="_blank" class="btn btn-primary" style="background: #25D366; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);">
+                    💬 Chat via WhatsApp
+                </a>
+                <a href="https://drive.google.com/file/d/1PkbnRSdJ0PR16ezigLvi4kB401s9Q8cT/view?usp=sharing" target="_blank" class="btn btn-outline">
+                    Lihat CV Lengkap
+                </a>
             </div>
         </div>
-
-        <!-- Case 2 -->
-        <div class="case-study">
-            <h3>Employer Branding & Career Ecosystem</h3>
-            <div class="company">LinkedIn, EduCareer, career website, hiring campaigns, and candidate-facing communication.</div>
-            <p class="muted" style="margin-bottom: 16px;"><strong>My Role:</strong> Operate career channels, shape employer-brand messaging, manage publishing, and coordinate campaign needs with Creative / Marketing.</p>
-            <div class="metrics-grid">
-                <div class="metric"><h4>+70%</h4><p>Follower Growth (LI & IG)</p></div>
-                <div class="metric"><h4>+820</h4><p>Avg net new followers/month</p></div>
-            </div>
-        </div>
-
-        <!-- Case 3 -->
-        <div class="case-study">
-            <h3>HRBP & Cross-Functional Business Projects</h3>
-            <div class="company">People perspective embedded into product, organization, and business development initiatives.</div>
-            <p class="muted" style="margin-bottom: 16px;"><strong>My Role:</strong> Partner with management and cross-functional teams on people implications, role design, manpower, performance, and project operating needs.</p>
-            <div class="metrics-grid">
-                <div class="metric"><h4>14</h4><p>Cross-functional projects</p></div>
-                <div class="metric"><h4>10</h4><p>Teams engaged</p></div>
-                <div class="metric"><h4>85%</h4><p>Milestone completion</p></div>
-            </div>
-        </div>
-
-        <!-- Case 4 -->
-        <div class="case-study">
-            <h3>Talent Acquisition & Employer Branding at HRD Gen Z</h3>
-            <div class="company">Recruitment ownership plus social-media and website management for the employer brand.</div>
-            <div class="metrics-grid">
-                <div class="metric"><h4>25+</h4><p>Roles supported</p></div>
-                <div class="metric"><h4>1,000+</h4><p>Applications (2024-2026)</p></div>
-                <div class="metric"><h4>92</h4><p>Employer-brand posts</p></div>
-            </div>
-        </div>
-
-        <!-- Case 5 -->
-        <div class="case-study">
-            <h3>People Operations, Payroll & Compliance</h3>
-            <div class="company">Kwerja — broad HR operations with legal/compliance responsibility.</div>
-            <div class="metrics-grid">
-                <div class="metric"><h4>10+</h4><p>Employees administered</p></div>
-                <div class="metric"><h4>100%</h4><p>Monthly process accuracy</p></div>
-                <div class="metric"><h4>15+</h4><p>Policies & contracts managed</p></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- EXPERIENCE TIMELINE -->
-    <section class="container">
-        <h2 class="section-title">Career Journey</h2>
-        <div class="timeline">
-            <div class="timeline-item">
-                <div class="timeline-year">2026 - Present</div>
-                <div class="timeline-role">HR Leadership</div>
-                <div class="timeline-company">Educativa.id — HR Team Lead, TA, EB, HRBP, people systems & HRGA coordination</div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-year">2024 - 2025</div>
-                <div class="timeline-role">HR Ops + Legal</div>
-                <div class="timeline-company">Kwerja — People Ops, payroll, BPJS, attendance, PSE, contracts & HR admin</div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-year">2022 - 2024</div>
-                <div class="timeline-role">TA & Employer Brand</div>
-                <div class="timeline-company">HRD Gen Z — Talent Acquisition + Employer Branding ownership</div>
-            </div>
-        </div>
-    </section>
+    </div>
 
     <!-- FOOTER -->
-    <footer id="contact" class="container">
-        <h2>LET'S BUILD<br><span class="accent-text">BETTER PEOPLE SYSTEMS.</span></h2>
-        <p>Open to HR Lead, People Operations, Talent Acquisition, Employer Branding, and HRBP opportunities.</p>
-        <a href="mailto:rahmat3ahmad3fauzi3@gmail.com" class="btn">Email Me</a>
-        <p style="margin-top: 40px; font-size: 0.8rem;">© 2026 Rahmat Ahmad Fauzi. Built with pure HTML & CSS.</p>
+    <footer>
+        <div class="container">
+            <p>© 2026 Rahmat Ahmad Fauzi. Built with pure HTML, CSS & JS.</p>
+        </div>
     </footer>
 
+    <!-- SCRIPT UNTUK ANIMASI SCROLL -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const reveals = document.querySelectorAll(".reveal");
+            
+            const revealOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                const elementVisible = 100;
+                
+                reveals.forEach((reveal) => {
+                    const elementTop = reveal.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveal.classList.add("active");
+                    }
+                });
+            };
+            
+            window.addEventListener("scroll", revealOnScroll);
+            revealOnScroll(); // Trigger saat halaman pertama kali dibuka
+        });
+    </script>
 </body>
 </html>
