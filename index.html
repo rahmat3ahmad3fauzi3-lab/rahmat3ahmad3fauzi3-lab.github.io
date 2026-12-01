@@ -182,7 +182,7 @@
         /* --- STYLE UNTUK SECTION VIDEO --- */
         .video-section {
             padding: 0 0 80px 0; 
-            margin-top: -30px; /* Menarik video sedikit ke atas agar dekat dengan teks */
+            margin-top: -30px; 
             position: relative;
             z-index: 10;
         }
@@ -194,16 +194,26 @@
             box-shadow: 0 10px 40px rgba(255, 0, 127, 0.2); 
             border: 1px solid rgba(255, 255, 255, 0.1);
             background: #000;
-            aspect-ratio: 16 / 9; /* Memaksa rasio 16:9 */
+            aspect-ratio: 16 / 9; /* Rasio default untuk desktop */
             display: flex;
             align-items: center;
             justify-content: center;
         }
-        .video-container video {
-            width: 100%;
-            height: 100%;
+        
+        /* Video Desktop 16:9 */
+        .video-desktop { 
+            width: 100%; 
+            height: 100%; 
             object-fit: contain; 
-            display: block;
+            display: block; 
+        }
+        
+        /* Video Mobile 9:16 (Disembunyikan di desktop) */
+        .video-mobile { 
+            display: none; 
+            width: 100%; 
+            height: 100%; 
+            object-fit: contain; 
         }
         /* ---------------------------------- */
 
@@ -238,7 +248,7 @@
         
         .project-images {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1fr; /* Hanya 1 Kolom sekarang */
             gap: 12px;
         }
         .project-images img {
@@ -247,21 +257,10 @@
             border: 1px solid rgba(255,255,255,0.1);
             transition: transform 0.3s;
             object-fit: cover;
-            height: 180px;
+            height: 250px; /* Tinggi gambar dibuat sedikit lebih tinggi */
         }
         .project-images img:hover { transform: scale(1.02); }
         
-        /* Khusus untuk project yang hanya punya 1 gambar */
-        .single-image {
-            grid-template-columns: 1fr !important;
-        }
-        .single-image img {
-            height: auto;
-            max-height: 280px;
-            object-fit: contain;
-            background: #0a0a0a;
-        }
-
         .img-label {
             font-size: 0.75rem;
             color: var(--text-muted);
@@ -310,20 +309,24 @@
         footer p { color: var(--text-muted); font-size: 0.9rem; }
 
         /* Responsive (Mobile) */
-        @media (max-width: 900px) {
+        @media (max-width: 768px) {
             .hero { flex-direction: column-reverse; text-align: center; padding-top: 120px; min-height: auto; }
             .hero-text h1 { font-size: 3rem; }
             .hero-desc { margin: 0 auto 30px; }
             .btn-group { justify-content: center; }
             .hero-image img { max-width: 350px; }
             
+            /* Pengaturan Video di Mobile (9:16) */
             .video-section { margin-top: 0; padding: 0 24px 60px 24px; }
-            .video-container { aspect-ratio: 16 / 9; }
+            .video-container { 
+                aspect-ratio: 9 / 16; /* Rasio diubah jadi 9:16 */
+                max-width: 400px; /* Lebar dibatasi agar tidak terlalu besar di tablet */
+            }
+            .video-desktop { display: none; } /* Sembunyikan video desktop */
+            .video-mobile { display: block; } /* Munculkan video mobile */
             
             .grid-2 { grid-template-columns: 1fr; }
-            .project-images { grid-template-columns: 1fr; }
             .project-images img { height: auto; max-height: 250px; }
-            .single-image img { max-height: 200px; }
             .nav-links { display: none; }
             .cta-section { padding: 40px 20px; }
             .cta-section h2 { font-size: 1.8rem; }
@@ -353,9 +356,9 @@
                 <div class="hero-subtitle">Rahmat Ahmad Fauzi</div>
                 <p class="hero-desc">Bridging people strategy with digital innovation. I build scalable HR systems, automate workflows, and lead talent acquisition with a business-first mindset.</p>
                 
-                <!-- TOMBOL CV & PDF -->
+                <!-- TOMBOL CV & PDF (LINK CV BARU) -->
                 <div class="btn-group">
-                    <a href="https://drive.google.com/file/d/1PkbnRSdJ0PR16ezigLvi4kB401s9Q8cT/view?usp=sharing" target="_blank" class="btn btn-primary">📄 Download CV</a>
+                    <a href="https://drive.google.com/file/d/14WRQNTg2PvRjOJSUnMSkkEt1ryH7uk6Z/view?usp=sharing" target="_blank" class="btn btn-primary">📄 Download CV</a>
                     <a href="https://drive.google.com/file/d/1yvlZSy5qzHczrN1b1tX1NBSulOQz_xQv/view?usp=sharing" target="_blank" class="btn btn-outline">📂 Full Portfolio (PDF)</a>
                 </div>
                 
@@ -370,13 +373,17 @@
         </div>
     </div>
 
-    <!-- ===== SECTION VIDEO (OTOMATIS TERPUTAR) ===== -->
+    <!-- ===== SECTION VIDEO (DESKTOP 16:9 vs MOBILE 9:16) ===== -->
     <div class="container video-section reveal">
         <div class="video-container">
-            <!-- Video harus bernama 'intro-video.mp4' dan ukurannya di bawah 20MB -->
-            <video autoplay muted loop playsinline>
-                <source src="intro-video.mp4" type="video/mp4">
-                Browser Anda tidak mendukung tag video.
+            <!-- Video Desktop (16:9) -->
+            <video class="video-desktop" autoplay muted loop playsinline>
+                <source src="intro-video-desktop.mp4" type="video/mp4">
+            </video>
+            
+            <!-- Video Mobile (9:16) -->
+            <video class="video-mobile" autoplay muted loop playsinline>
+                <source src="intro-video-mobile.mp4" type="video/mp4">
             </video>
         </div>
     </div>
@@ -398,10 +405,6 @@
                         <img src="hris-app.jpg" alt="HRIS Dashboard">
                         <span class="img-label">Web App Interface</span>
                     </div>
-                    <div>
-                        <img src="hris-guide.jpg" alt="HRIS Guidebook">
-                        <span class="img-label">Guidebook Preview</span>
-                    </div>
                 </div>
             </div>
 
@@ -413,10 +416,6 @@
                     <div>
                         <img src="recruitflow-app.jpg" alt="RecruitFlow Dashboard">
                         <span class="img-label">Web App Interface</span>
-                    </div>
-                    <div>
-                        <img src="recruitflow-guide.jpg" alt="RecruitFlow Guidebook">
-                        <span class="img-label">User Guide</span>
                     </div>
                 </div>
             </div>
@@ -430,19 +429,14 @@
                         <img src="controltower-app.jpg" alt="Control Tower Dashboard">
                         <span class="img-label">Web App Interface</span>
                     </div>
-                    <div>
-                        <img src="controltower-guide.jpg" alt="Control Tower Guidebook">
-                        <span class="img-label">User Guide</span>
-                    </div>
                 </div>
             </div>
 
-            <!-- Project D: Onboarding (Hanya 1 Gambar) -->
+            <!-- Project D: Onboarding -->
             <div class="project-card reveal">
                 <h3>HR Onboarding & Document Automation</h3>
                 <p>Streamlined system to automate new-hire onboarding processes, reducing paperwork and accelerating document management.</p>
-                <!-- Menggunakan class single-image agar full width -->
-                <div class="project-images single-image">
+                <div class="project-images">
                     <div>
                         <img src="onboarding-app.jpg" alt="Onboarding Dashboard">
                         <span class="img-label">Web App Interface</span>
@@ -508,7 +502,8 @@
                 <a href="https://wa.me/6289688391873?text=Halo%20Rahmat%2C%20saya%20menemukan%20landing%20page%20portofolio%20Anda%20dan%20tertarik%20untuk%20mendiskusikan%20peluang%20kolaborasi.%20Apakah%20Anda%20berkenan%20untuk%20berbincang%20lebih%20lanjut%3F" target="_blank" class="btn btn-primary" style="background: #25D366; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);">
                     💬 Chat via WhatsApp
                 </a>
-                <a href="https://drive.google.com/file/d/1PkbnRSdJ0PR16ezigLvi4kB401s9Q8cT/view?usp=sharing" target="_blank" class="btn btn-outline">
+                <!-- LINK CV BARU -->
+                <a href="https://drive.google.com/file/d/14WRQNTg2PvRjOJSUnMSkkEt1ryH7uk6Z/view?usp=sharing" target="_blank" class="btn btn-outline">
                     Lihat CV Lengkap
                 </a>
             </div>
@@ -540,7 +535,7 @@
             };
             
             window.addEventListener("scroll", revealOnScroll);
-            revealOnScroll(); // Trigger saat halaman pertama kali dibuka
+            revealOnScroll(); 
         });
     </script>
 </body>
